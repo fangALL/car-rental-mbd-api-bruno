@@ -1,0 +1,7 @@
+info:
+  name: Rental Policies
+  type: folder
+  seq: 6
+
+request:
+  auth: inherit

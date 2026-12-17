@@ -1,0 +1,36 @@
+info:
+  name: Create Car
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/mysql/cars"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+        "brand": "Max",
+        "model": "Max",
+        "plate_number": "DK 7897 CD",
+        "year": 2023,
+        "transmission": "Manual",
+        "seats": 5,
+        "daily_rate": 250000,
+        "status": "available"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

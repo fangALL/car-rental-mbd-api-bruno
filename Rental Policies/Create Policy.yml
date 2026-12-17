@@ -1,0 +1,35 @@
+info:
+  name: Create Policy
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/mongo/policies"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Fuel & Return Policy",
+        "category": "return",
+        "rules": [
+          "Return the vehicle with the same fuel level as pickup.",
+          "Late returns exceeding 1 hour incur an additional fee."
+        ],
+        "is_active": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

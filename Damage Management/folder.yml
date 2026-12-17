@@ -1,0 +1,7 @@
+info:
+  name: Damage Management
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit

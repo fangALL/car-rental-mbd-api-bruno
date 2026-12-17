@@ -1,0 +1,35 @@
+info:
+  name: Create Reassignment
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/mongo/reassignments"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+        "booking_id": 1,
+        "original_car_id": 1,
+        "replacement_car_id": 3,
+        "reason": "Engine warning light turned on during rental.",
+        "notes": "Customer switched to Honda Brio without extra charge.",
+        "status": "completed",
+        "reassigned_at": "2026-12-21T14:30:00Z"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

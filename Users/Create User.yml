@@ -1,0 +1,35 @@
+info:
+  name: Create User
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/mysql/users"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Budi Santoso",
+        "email": "budi@rental.test",
+        "password": "password123",
+        "phone": "081234567890",
+        "role": "customer",
+        "ktp_photo": "ktp/budi.jpg",
+        "sim_photo": "sim/budi.jpg"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

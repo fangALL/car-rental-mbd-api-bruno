@@ -1,0 +1,34 @@
+info:
+  name: Create Damage Pricelist
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/mongo/damage-pricelists"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+        "part_name": "Front Bumper",
+        "damage_type": "scratch",
+        "severity": "minor",
+        "estimated_cost": 500000,
+        "description": "Light surface scratch requiring repainting.",
+        "is_active": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
